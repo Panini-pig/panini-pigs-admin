@@ -7,19 +7,22 @@ Deno.serve(async (req) => {
   if (!admin) return fail("unauthorized", 401, req);
 
   const body = await req.json().catch(() => ({}));
-  const id = typeof body.id === "string" ? body.id.trim() : "";
+  const rawIds = Array.isArray(body.ids) ? body.ids : [body.id];
+  const ids = [...new Set(rawIds.map((id) => String(id || "").trim()).filter(Boolean))];
   const password = typeof body.password === "string" ? body.password : "";
-  if (!id || !password || password.length > 1024) return fail("invalid request", 400, req);
+  if (ids.length === 0 || ids.length > 100 || !password || password.length > 1024) {
+    return fail("invalid request", 400, req);
+  }
   if (!(await verifyAdminPassword(admin, password))) return fail("password verification failed", 403, req);
 
-  const { data, error } = await serviceClient().rpc("admin_revoke_personal_license", {
-    p_license_id: id,
+  const { data, error } = await serviceClient().rpc("admin_revoke_personal_licenses", {
+    p_license_ids: ids,
     p_admin_email: admin.email,
   });
   if (error) {
     const message = String(error.message || "revoke failed");
-    const status = message.includes("not found") ? 404 : message.includes("only active and valid") ? 409 : 503;
+    const status = message.includes("not found") ? 404 : 503;
     return fail(message, status, req);
   }
-  return ok(data || { revoked: true, id }, req);
+  return ok(data || { revoked: 0, already_revoked: 0, ids }, req);
 });
