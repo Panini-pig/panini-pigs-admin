@@ -26,6 +26,10 @@ Deno.serve(async (req) => {
   const now = new Date();
   const expiresAt = new Date(license.expires_at);
   const planCode = license.plan_code || "export";
+  const serviceType = license.service_type === "subscription" ? "subscription" : "single";
+  const subscriptionDays = serviceType === "subscription"
+    ? Number(license.subscription_days)
+    : null;
   const requiresDouyin = planCode === "export" || planCode === "bundle";
   if (requiresDouyin && !douyinUid) return fail("douyin account is required", 400, req);
   const hasRemainingExport = license.exports_used < license.max_exports;
@@ -34,14 +38,18 @@ Deno.serve(async (req) => {
     (requiresDouyin
       ? license.export_deadline && new Date(license.export_deadline) > now && hasRemainingExport && (!license.douyin_uid || license.douyin_uid === douyinUid)
       : hasRemainingReport);
-  if (!(license.status === "unused" || reusable) || expiresAt <= now) {
-    if (expiresAt <= now) await supabase.from("license_keys").update({ status: "expired" }).eq("id", license.id);
+  const unusedAndValid = license.status === "unused" && expiresAt > now;
+  if (!(unusedAndValid || reusable)) {
+    if (license.status === "unused" && expiresAt <= now) await supabase.from("license_keys").update({ status: "expired" }).eq("id", license.id);
     return fail("activation unavailable", 403, req);
   }
 
+  const accessDurationMs = serviceType === "subscription"
+    ? subscriptionDays * 24 * 60 * 60 * 1000
+    : 24 * 60 * 60 * 1000;
   const exportDeadline = license.export_deadline && new Date(license.export_deadline) > now
     ? license.export_deadline
-    : new Date(now.getTime() + (requiresDouyin ? 24 * 60 * 60 * 1000 : 10 * 365 * 24 * 60 * 60 * 1000)).toISOString();
+    : new Date(now.getTime() + (requiresDouyin ? accessDurationMs : 10 * 365 * 24 * 60 * 60 * 1000)).toISOString();
   const { error: updateError } = await supabase.from("license_keys").update({
     status: "activated", device_id: deviceId, activated_at: license.activated_at || now.toISOString(),
     export_deadline: exportDeadline, douyin_uid: douyinUid || license.douyin_uid || null,
@@ -58,10 +66,10 @@ Deno.serve(async (req) => {
   const { error: sessionError } = await supabase.from("export_sessions").insert({
     license_key_id: license.id, token_hash: await sha256(token), device_id: deviceId,
     douyin_uid: douyinUid || null, session_hash: sessionHash || null,
-    expires_at: new Date(requiresDouyin ? Math.min(new Date(exportDeadline).getTime(), now.getTime() + 24 * 60 * 60 * 1000) : new Date(exportDeadline).getTime()).toISOString(),
+    expires_at: new Date(exportDeadline).toISOString(),
   });
   if (sessionError) return fail("activation unavailable", 503, req);
 
   await supabase.from("audit_logs").insert({ action: "activate_key", license_key_id: license.id, device_id: deviceId });
-  return ok({ token, export_deadline: exportDeadline, max_exports: license.max_exports, exports_used: license.exports_used, plan_code: planCode, report_credits: license.report_credits || 0, reports_used: license.reports_used || 0, douyin_uid: douyinUid || null, douyin_nickname: douyinNickname || null, douyin_unique_id: douyinUniqueId || null }, req);
+  return ok({ token, export_deadline: exportDeadline, max_exports: license.max_exports, exports_used: license.exports_used, plan_code: planCode, service_type: serviceType, subscription_days: subscriptionDays, report_credits: license.report_credits || 0, reports_used: license.reports_used || 0, douyin_uid: douyinUid || null, douyin_nickname: douyinNickname || null, douyin_unique_id: douyinUniqueId || null }, req);
 });

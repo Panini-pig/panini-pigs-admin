@@ -19,7 +19,9 @@ create table if not exists public.license_keys (
   expires_at timestamptz not null,
   activated_at timestamptz,
   export_deadline timestamptz,
-  max_exports integer not null default 3,
+  service_type text not null default 'single' check (service_type in ('single', 'subscription')),
+  subscription_days integer check (subscription_days is null or subscription_days between 1 and 3650),
+  max_exports integer not null default 6,
   exports_used integer not null default 0,
   last_export_at timestamptz,
   updated_at timestamptz not null default now()

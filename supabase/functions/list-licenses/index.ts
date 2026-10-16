@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
   const status = String(body.status || "all");
   const period = String(body.period || "all");
   const now = new Date().toISOString();
-  const columns = "id, key_hint, order_no, amount, contact_platform, status, device_id, douyin_uid, douyin_nickname, douyin_unique_id, created_at, expires_at, activated_at, export_deadline, max_exports, exports_used, reports_used, export_sessions(douyin_uid)";
+  const columns = "id, key_hint, order_no, amount, contact_platform, status, device_id, douyin_uid, douyin_nickname, douyin_unique_id, created_at, expires_at, activated_at, export_deadline, service_type, subscription_days, max_exports, exports_used, reports_used, export_sessions(douyin_uid)";
   const supabase = serviceClient();
 
   function buildQuery() {
