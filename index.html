@@ -25,6 +25,56 @@
     html[data-theme="dark"]{--bg:#101218;--surface:rgba(28,31,40,.86);--surface-solid:#1c1f28;--text:#f5f7fb;--muted:#a9b0c0;--line:rgba(255,255,255,.13);--blue:#4c9cff;--blue-soft:rgba(76,156,255,.16);--green:#53d769;--orange:#ffb340;--red:#ff6b62;--shadow:0 16px 42px rgba(0,0,0,.32);--card-border:rgba(255,255,255,.08);--input-bg:#171a22;--sidebar-bg:rgba(22,25,33,.86);--profile-bg:rgba(34,38,49,.9);--subtle-bg:#292e39;--danger-bg:rgba(255,69,58,.15);--danger-text:#ff8a82;--quick-one:rgba(76,156,255,.14);--quick-two:rgba(139,92,246,.16);--price-bg:rgba(255,255,255,.045);--result-bg:linear-gradient(135deg,rgba(33,70,112,.48),rgba(52,38,91,.48));--result-border:rgba(107,167,255,.24);--table-bg:rgba(20,23,31,.65);--table-head:rgba(37,41,52,.92);--row-hover:rgba(76,156,255,.1);--toast-bg:#f5f7fb;--chart-grid:rgba(255,255,255,.14);--chart-muted:#b7c0d0}
     html[data-theme="dark"] body{background:radial-gradient(circle at 10% 0,#172c4d 0,transparent 30%),var(--bg)}html[data-theme="dark"] .login-card,.metric,html[data-theme="dark"] .card{border-color:var(--card-border)}html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .search input,html[data-theme="dark"] .filters select{background:var(--input-bg)}html[data-theme="dark"] .sidebar{background:var(--sidebar-bg);border-color:var(--line)}html[data-theme="dark"] .profile{background:var(--profile-bg)}html[data-theme="dark"] .secondary{background:var(--subtle-bg);color:var(--text)}html[data-theme="dark"] .danger{background:var(--danger-bg);color:var(--danger-text)}html[data-theme="dark"] .price-option label{background:var(--price-bg)}html[data-theme="dark"] .result{background:var(--result-bg);border-color:var(--result-border)}html[data-theme="dark"] .guide-no{background:var(--subtle-bg)}html[data-theme="dark"] .quick button{background:var(--quick-one)}html[data-theme="dark"] .quick button:last-child{background:var(--quick-two);color:#c5a7ff}html[data-theme="dark"] .selection-bar{background:rgba(76,156,255,.17);color:#9ac8ff}html[data-theme="dark"] .table-wrap{background:var(--table-bg)}html[data-theme="dark"] th{background:var(--table-head)}html[data-theme="dark"] tr:hover td{background:var(--row-hover)}html[data-theme="dark"] .badge.unused{background:#303642;color:#d5d9e2}html[data-theme="dark"] .badge.active{background:rgba(83,215,105,.16);color:#8be79b}html[data-theme="dark"] .badge.used{background:rgba(76,156,255,.18);color:#9ac8ff}html[data-theme="dark"] .badge.expired,html[data-theme="dark"] .badge.expired_unused{background:rgba(255,179,64,.16);color:#ffc96e}html[data-theme="dark"] .badge.revoked{background:rgba(255,107,98,.16);color:#ffaaa5}html[data-theme="dark"] tbody tr:nth-child(odd) td{background:rgba(255,255,255,.025)}html[data-theme="dark"] tbody tr:nth-child(even) td{background:rgba(0,0,0,.14)}html[data-theme="dark"] tbody tr:hover td,html[data-theme="dark"] tbody tr:focus-within td{background:rgba(76,156,255,.15)}html[data-theme="dark"] .status-chip{background:rgba(255,255,255,.045)}html[data-theme="dark"] .state-inactive{background:#303642;color:#d5d9e2}html[data-theme="dark"] .state-activated{background:rgba(76,156,255,.18);color:#9ac8ff}html[data-theme="dark"] .state-unused{background:rgba(158,116,255,.18);color:#c9b1ff}html[data-theme="dark"] .state-used{background:rgba(83,215,105,.16);color:#8be79b}html[data-theme="dark"] .state-valid{background:rgba(42,210,184,.15);color:#8fe9da}html[data-theme="dark"] .state-expired{background:rgba(255,179,64,.16);color:#ffc96e}html[data-theme="dark"] .ent-plan-grid button.active{background:rgba(255,179,64,.16);color:#ffc96e}html[data-theme="dark"] .status-pill.active{background:rgba(83,215,105,.16);color:#8be79b}html[data-theme="dark"] .status-pill.unused{background:rgba(76,156,255,.18);color:#9ac8ff}html[data-theme="dark"] .status-pill.expired{background:rgba(255,179,64,.16);color:#ffc96e}html[data-theme="dark"] .status-pill.suspended{background:rgba(158,116,255,.18);color:#c9b1ff}html[data-theme="dark"] .status-pill.revoked{background:rgba(255,107,98,.16);color:#ffaaa5}html[data-theme="dark"] .log-result.success{background:rgba(83,215,105,.16);color:#8be79b}html[data-theme="dark"] .log-result.failed{background:rgba(255,107,98,.16);color:#ffaaa5}html[data-theme="dark"] .log-result.cancelled{background:rgba(255,179,64,.16);color:#ffc96e}html[data-theme="dark"] .log-item{background:rgba(255,255,255,.035)}html[data-theme="dark"] .log-item:hover{background:rgba(76,156,255,.11);border-color:rgba(76,156,255,.34)}html[data-theme="dark"] .log-icon.activate{background:rgba(83,215,105,.16);color:#8be79b}html[data-theme="dark"] .log-icon.use{background:rgba(158,116,255,.18);color:#c9b1ff}html[data-theme="dark"] .toast{background:var(--toast-bg);color:#111318}html[data-theme="dark"] .theme-toggle{background:var(--surface-solid)}
     @media(max-width:600px){.log-item{grid-template-columns:36px minmax(0,1fr);padding:13px}.log-icon{width:36px;height:36px;border-radius:11px}.log-time{grid-column:2;padding:0}.log-note{display:block;margin:3px 0 0}.top-actions{gap:6px}.theme-toggle{padding:7px 9px}.theme-label{display:none}html[data-theme="dark"] .sidebar{background:var(--sidebar-bg)}}
+    /* ---------- 数据看板 ---------- */
+    :root{--up-bg:#e8f7ed;--up-text:#16803d;--down-bg:#fff0ef;--down-text:#d92d20;--track:rgba(60,60,67,.14)}
+    html[data-theme="dark"]{--up-bg:rgba(83,215,105,.16);--up-text:#8be79b;--down-bg:rgba(255,107,98,.16);--down-text:#ffaaa5;--track:rgba(255,255,255,.12)}
+    .analytics-hint{margin-bottom:16px;padding:12px 15px;border:1px dashed rgba(0,113,227,.38);border-radius:14px;background:var(--blue-soft);color:var(--blue);font-size:13px;line-height:1.55}
+    .analytics-hint[hidden]{display:none}
+    .topbar h1{text-wrap:balance}
+    .analytics-top{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:16px}
+    .analytics-top .card{padding:22px 24px;display:flex;flex-direction:column}
+    .analytics-top .card-head{margin-bottom:12px;align-items:flex-start}
+    .hero-number{display:block;font-size:40px;line-height:1.05;letter-spacing:-.055em;font-weight:760;font-variant-numeric:tabular-nums}
+    .week-number{display:block;font-size:30px;line-height:1.1;letter-spacing:-.05em;font-weight:740;font-variant-numeric:tabular-nums}
+    .hero-meta{margin:8px 0 0;color:var(--muted);font-size:13px}
+    .hero-meta b{color:var(--text);font-variant-numeric:tabular-nums}
+    .delta{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--subtle-bg);color:var(--muted);white-space:nowrap}
+    .delta.up{background:var(--up-bg);color:var(--up-text)}
+    .delta.down{background:var(--down-bg);color:var(--down-text)}
+    .compare{display:grid;gap:9px;margin-top:auto;padding-top:18px}
+    .compare-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+    .compare-track{height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+    .compare-fill{display:block;height:100%;border-radius:99px;background:var(--blue);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+    .compare-row.prev .compare-fill{background:var(--muted);opacity:.42}
+    .compare-row b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:650;font-size:12px}
+    .spark-wrap{display:flex;align-items:flex-end;gap:10px;margin-top:auto;padding-top:18px}
+    .spark-label{color:var(--muted);font-size:11px;white-space:nowrap;padding-bottom:2px}
+    .spark{display:flex;align-items:flex-end;gap:5px;height:46px;flex:1}
+    .spark i{flex:1;min-width:4px;border-radius:4px 4px 2px 2px;background:var(--blue);opacity:.5;transition:opacity .2s}
+    .spark i:hover{opacity:1}
+    .analytics-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin-top:16px;overflow:hidden}
+    .stat-cell{padding:17px 22px;border-right:1px solid var(--line)}
+    .stat-cell:last-child{border-right:0}
+    .stat-cell span{display:block;color:var(--muted);font-size:12px}
+    .stat-cell strong{display:block;margin-top:5px;font-size:21px;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
+    .analytics-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:16px}
+    .analytics-grid.single{grid-template-columns:minmax(0,1fr)}
+    .analytics-top[hidden],.analytics-strip[hidden],.analytics-grid .card[hidden],.chart-tabs[hidden]{display:none}
+    .chart-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--subtle-bg)}
+    .chart-tabs button{padding:6px 11px;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;font-weight:650}
+    .chart-tabs button.active{background:var(--surface-solid);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    .analytics-chart{height:200px;position:relative}
+    .analytics-chart canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+    .platform-list{display:grid;gap:14px}
+    .platform-item{display:grid;gap:6px}
+    .platform-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+    .platform-head .name{font-size:13px;font-weight:650}
+    .platform-head .meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .p-track{height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+    .p-fill{display:block;height:100%;border-radius:99px;background:var(--blue);opacity:.78}
+    .platform-empty{margin:0;padding:26px 0;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:1100px){.analytics-top,.analytics-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.analytics-top{gap:10px}.analytics-grid{gap:10px;margin-top:10px}.analytics-top .card{padding:18px}.hero-number{font-size:34px}.analytics-strip{margin-top:10px;grid-template-columns:1fr 1fr}.stat-cell{padding:14px 16px}.stat-cell:nth-child(2){border-right:0}.stat-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}.chart-tabs button{padding:5px 9px}}
   </style>
 </head>
 <body>
@@ -41,6 +91,7 @@
       <div class="brand"><img class="logo work-icon" src="assets/work-icon.png" alt="帕尼尼猪猪工作版图标"><div><b>帕尼尼猪猪</b><small>授权工作站</small></div></div>
       <nav class="nav">
         <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span><span>工作台</span></button>
+        <button data-page="analytics" onclick="showPage('analytics')"><span class="ico">◫</span><span>数据看板</span></button>
         <button data-page="create" onclick="showPage('create')"><span class="ico">＋</span><span>创建激活码</span></button>
         <button data-page="manage" onclick="showPage('manage')"><span class="ico">▤</span><span>管理激活码</span></button>
         <button data-page="logs" onclick="showPage('logs')"><span class="ico">◷</span><span>操作日志</span></button>
@@ -75,6 +126,39 @@
         <div class="tools"><div class="search"><input id="filterSearch" placeholder="搜索备注、平台、抖音昵称、UID或激活码尾号" oninput="filterChanged()"></div><div class="filters"><select id="filterStatus" onchange="filterChanged()"><option value="all">全部状态</option><option value="inactive_unused_valid">未激活 · 未使用 · 有效</option><option value="inactive_unused_expired">未激活 · 未使用 · 已过期</option><option value="active_unused_valid">已激活 · 未使用 · 有效</option><option value="active_unused_expired">已激活 · 未使用 · 已过期</option><option value="active_used_valid">已激活 · 已使用 · 有效</option><option value="active_used_expired">已激活 · 已使用 · 已过期</option><option value="revoked">已注销</option></select><select id="filterPeriod" onchange="filterChanged()"><option value="all">全部时间</option><option value="today">今天</option><option value="week">近 7 天</option></select></div></div>
         <div id="selectionBar" class="selection-bar"><span id="selectionCount">已选择 0 项</span><div class="selection-actions"><button id="revokeSelectedButton" class="secondary" type="button" onclick="revokeSelected()">注销选中的激活码</button><button id="deleteSelectedButton" class="danger" type="button" onclick="deleteSelected()">删除选中的激活码</button></div></div><div id="licenseList" class="table-wrap"><div class="empty">正在读取激活码…</div></div><div id="licensePagination" class="personal-pagination"><span id="licensePageSummary">每页 50 条</span><div class="pager-buttons"><button id="licenseFirstButton" type="button" title="第一页" aria-label="第一页" onclick="changeLicensePage('first')">«</button><button id="licensePrevButton" type="button" title="上一页" aria-label="上一页" onclick="changeLicensePage('prev')">‹</button><span id="licensePageText">第 1 / 1 页</span><button id="licenseNextButton" type="button" title="下一页" aria-label="下一页" onclick="changeLicensePage('next')">›</button><button id="licenseLastButton" type="button" title="最后一页" aria-label="最后一页" onclick="changeLicensePage('last')">»</button><label class="page-jump">跳至 <input id="licensePageInput" type="number" min="1" value="1" inputmode="numeric" aria-label="激活码页码" onkeydown="if(event.key==='Enter')jumpLicensePage()"> 页</label><button type="button" onclick="jumpLicensePage()">跳转</button></div></div><div id="listMsg" class="message"></div></article></section>
       <section id="page-logs" class="page"><article class="card"><div class="card-head"><div><h2>操作日志</h2><p class="sub">创建、激活和使用记录 · 按北京时间从新到旧排列</p></div><button class="secondary" onclick="loadLogs()">刷新</button></div><div class="tools"><div class="search"><input id="logSearch" placeholder="搜索激活码尾号或订单备注" oninput="logFilterChanged()"></div><div class="filters"><select id="logAction" onchange="logFilterChanged()"><option value="all">全部操作</option><option value="create_license">创建激活码</option><option value="activate_key">激活激活码</option><option value="consume_export">使用导出额度</option><option value="consume_report">使用聊天档案</option><option value="admin_revoke_license">注销激活码</option></select></div></div><div id="logList" class="log-list"><div class="log-empty">正在读取操作日志…</div></div><div id="logPagination" class="personal-pagination"><span id="logPageSummary">每页 50 条</span><div class="pager-buttons"><button id="logFirstButton" type="button" title="第一页" aria-label="第一页" onclick="changeLogPage('first')">«</button><button id="logPrevButton" type="button" title="上一页" aria-label="上一页" onclick="changeLogPage('prev')">‹</button><span id="logPageText">第 1 / 1 页</span><button id="logNextButton" type="button" title="下一页" aria-label="下一页" onclick="changeLogPage('next')">›</button><button id="logLastButton" type="button" title="最后一页" aria-label="最后一页" onclick="changeLogPage('last')">»</button><label class="page-jump">跳至 <input id="logPageInput" type="number" min="1" value="1" inputmode="numeric" aria-label="日志页码" onkeydown="if(event.key==='Enter')jumpLogPage()"> 页</label><button type="button" onclick="jumpLogPage()">跳转</button></div></div><div id="logMsg" class="message"></div></article></section>
+      <section id="page-analytics" class="page">
+        <div id="analyticsHint" class="analytics-hint" hidden></div>
+        <div class="analytics-top" id="analyticsTop">
+          <article class="card">
+            <div class="card-head"><div><h2>本月经营</h2><p id="monthSub" class="sub">本月至今 · 与上月同期对比</p></div><span id="monthDelta" class="delta">暂无对比</span></div>
+            <strong id="monthRevenue" class="hero-number">—</strong>
+            <p class="hero-meta">成交 <b id="monthOrders">—</b> 单</p>
+            <div class="compare"><div class="compare-row"><span>本月</span><div class="compare-track"><i id="monthBar" class="compare-fill" style="width:0"></i></div><b id="monthBarValue">—</b></div><div class="compare-row prev"><span>上月同期</span><div class="compare-track"><i id="prevMonthBar" class="compare-fill" style="width:0"></i></div><b id="prevMonthBarValue">—</b></div></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><div><h2>本周收入</h2><p id="weekSub" class="sub">周一起算 · 与上周同期对比</p></div><span id="weekDelta" class="delta">暂无对比</span></div>
+            <strong id="weekRevenue" class="week-number">—</strong>
+            <p class="hero-meta">成交 <b id="weekOrders">—</b> 单 · 客单价 <b id="weekAvg">—</b></p>
+            <div class="spark-wrap"><span class="spark-label">近 7 天</span><div id="weekSpark" class="spark"></div></div>
+          </article>
+        </div>
+        <div class="analytics-strip card" id="analyticsStrip">
+          <div class="stat-cell"><span>本月客单价</span><strong id="stripAvg">—</strong></div>
+          <div class="stat-cell"><span>本月日均收入</span><strong id="stripDailyRevenue">—</strong></div>
+          <div class="stat-cell"><span>本月日均单量</span><strong id="stripDailyOrders">—</strong></div>
+          <div class="stat-cell"><span>累计成交</span><strong id="stripTotal">—</strong></div>
+        </div>
+        <div class="analytics-grid" id="analyticsGrid">
+          <article class="card">
+            <div class="card-head"><div><h2>收入走势</h2><p class="sub" id="chartSub">柱高为收入 · 悬停查看单量</p></div><div class="chart-tabs" id="chartTabs"><button id="tabMonth" type="button" class="active" onclick="setAnalyticsMode('month')">近 6 个月</button><button id="tabDay" type="button" onclick="setAnalyticsMode('day')">近 30 天</button></div></div>
+            <div class="analytics-chart"><canvas id="analyticsChart" aria-label="收入走势图"></canvas></div>
+          </article>
+          <article class="card" id="analyticsPlatformCard">
+            <div class="card-head"><div><h2>平台构成</h2><p class="sub">按首次联系平台 · 全部订单</p></div></div>
+            <div id="platformList" class="platform-list"><p class="platform-empty">正在读取…</p></div>
+          </article>
+        </div>
+      </section>
     </section>
   </main><div id="pageFloatNav" class="float-nav" hidden><button id="scrollTopButton" type="button" title="回到顶部" aria-label="回到顶部" onclick="scrollPageEdge('top')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button><button id="scrollBottomButton" type="button" title="回到底部" aria-label="回到底部" onclick="scrollPageEdge('bottom')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button></div><div id="toast" class="toast"></div><dialog id="deleteDialog" class="confirm-dialog"><div class="dialog-body"><h2>确认删除激活码</h2><p id="deleteDialogText">所选激活码及其关联授权记录将被永久删除，此操作无法恢复。请输入当前管理员自己的登录密码。</p><div class="field"><label for="deletePassword">当前管理员登录密码</label><input id="deletePassword" type="password" autocomplete="current-password" placeholder="输入自己的登录密码" onkeydown="if(event.key==='Enter')confirmDelete()"></div><div id="deleteMsg" class="message"></div><div class="dialog-actions"><button class="secondary" type="button" onclick="closeDeleteDialog()">取消</button><button id="confirmDeleteButton" class="danger" type="button" onclick="confirmDelete()">确认永久删除</button></div></div></dialog><dialog id="revokeDialog" class="confirm-dialog"><div class="dialog-body"><h2>注销激活码</h2><p id="revokeDialogText">注销后激活码和订单记录都会保留，但将立即停止使用并显示为“已注销”。请输入当前管理员自己的登录密码。</p><div class="field"><label for="revokePassword">当前管理员登录密码</label><input id="revokePassword" type="password" autocomplete="current-password" placeholder="输入自己的登录密码" onkeydown="if(event.key==='Enter')confirmRevoke()"></div><div id="revokeMsg" class="message"></div><div class="dialog-actions"><button class="secondary" type="button" onclick="closeRevokeDialog()">取消</button><button id="confirmRevokeButton" class="danger" type="button" onclick="confirmRevoke()">确认注销</button></div></div></dialog>
   <script>
@@ -82,7 +166,7 @@
     const RELAY_ADMIN_URL='https://api.panini-pigs.cn/admin/v1';
     const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphcnVsYWZhanpndnhqeGVid3l0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODYzNjA1NTQsImV4cCI6MjEwMTkzNjU1NH0.kdQcKy-FuLIooJ1Q6js0AmN2yClRRpNjrxnZwDQTKTA';
     let accessToken='',licenses=[],auditLogs=[],currentKey='',currentLicenseInfo=null,stats={trend:[]},adminName='管理员',selectionMode=false,activePage='dashboard',licensePage=1,licenseTotalPages=1,licenseTotal=0,logPage=1,logTotalPages=1,logTotal=0; const selectedIds=new Set(),chartState={data:[],hover:-1,layout:null};
-    const labels={dashboard:['工作台','早上好，开始工作吧。'],create:['创建激活码','为下一位客户准备授权。'],manage:['管理激活码','清晰掌握每一枚授权。'],logs:['操作日志','每一次授权流转，都清晰可查。']};
+    const labels={dashboard:['工作台','早上好，开始工作吧。'],analytics:['数据看板','每月每周，都看得见。'],create:['创建激活码','为下一位客户准备授权。'],manage:['管理激活码','清晰掌握每一枚授权。'],logs:['操作日志','每一次授权流转，都清晰可查。']};
     const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const money=v=>'¥'+Number(v||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
     function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -92,13 +176,13 @@
     function dashboardTitle(){return `${greeting()}，${adminName}，开始工作吧。`}
     function updateDashboardTitle(){if(document.getElementById('page-dashboard').classList.contains('active'))document.getElementById('pageTitle').textContent=dashboardTitle()}
     function dateText(){document.getElementById('dateText').textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())+' · 北京时间'}
-    function applyTheme(theme){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('adminTheme',dark?'dark':'light');document.querySelector('meta[name="theme-color"]').content=dark?'#101218':'#f5f5f7';const button=document.getElementById('themeToggle');if(button){button.querySelector('.theme-icon').textContent=dark?'☀':'☾';button.querySelector('.theme-label').textContent=dark?'日间模式':'夜间模式';button.setAttribute('aria-label',dark?'切换日间模式':'切换夜间模式')}if(document.getElementById('page-dashboard').classList.contains('active'))drawChart(stats.trend||[])}
+    function applyTheme(theme){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('adminTheme',dark?'dark':'light');document.querySelector('meta[name="theme-color"]').content=dark?'#101218':'#f5f5f7';const button=document.getElementById('themeToggle');if(button){button.querySelector('.theme-icon').textContent=dark?'☀':'☾';button.querySelector('.theme-label').textContent=dark?'日间模式':'夜间模式';button.setAttribute('aria-label',dark?'切换日间模式':'切换夜间模式')}if(document.getElementById('page-dashboard').classList.contains('active'))drawChart(stats.trend||[]);if(document.getElementById('page-analytics').classList.contains('active'))drawAnalyticsChart()}
     function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
     async function loadAdminProfile(){try{const d=await api('current-admin');adminName=d.display_name||'管理员';document.getElementById('profileName').textContent=adminName;updateDashboardTitle()}catch{adminName='管理员';document.getElementById('profileName').textContent=adminName;updateDashboardTitle()}}
     async function api(name,body={}){if(!accessToken)throw new Error('请先登录');const options={method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${accessToken}`,apikey:SUPABASE_ANON_KEY},body:JSON.stringify(body)};let r;try{r=await fetch(`${RELAY_ADMIN_URL}/${name}`,options);if([502,503,504].includes(r.status))throw new TypeError('relay unavailable')}catch(error){r=await fetch(`${SUPABASE_URL}/functions/v1/${name}`,options)}const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){if(r.status===401)throw new Error('登录已失效或账号不在管理员白名单，请重新登录。');throw new Error(d.error||'服务暂时不可用')}return d}
     async function signIn(){const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;if(!email||!password)return showMsg('loginMsg','请输入登录邮箱和密码','err');showMsg('loginMsg','正在验证身份…');try{const options={method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY},body:JSON.stringify({email,password})};let r;try{r=await fetch('https://api.panini-pigs.cn/auth/v1/token?grant_type=password',options);if([502,503,504].includes(r.status))throw new TypeError('relay unavailable')}catch(error){r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,options)}const s=await r.json().catch(()=>({}));if(!r.ok||!s.access_token){const messages={invalid_credentials:'邮箱或密码不正确。',email_not_confirmed:'该邮箱尚未完成确认，请先在 Supabase Auth 中确认邮箱。'};throw new Error(messages[s.error_code]||messages[s.code]||s.msg||s.message||'登录服务暂时不可用，请稍后重试。')}accessToken=s.access_token;document.getElementById('adminPassword').value='';document.getElementById('loginShell').hidden=true;document.getElementById('app').hidden=false;dateText();await loadAdminProfile();await loadDashboard()}catch(error){const message=error instanceof Error?error.message:'登录服务暂时不可用，请稍后重试。';showMsg('loginMsg',message,'err')}}
     function signOut(){accessToken='';licenses=[];auditLogs=[];finishSelectionMode();document.getElementById('app').hidden=true;document.getElementById('loginShell').hidden=false;showMsg('loginMsg','已安全退出。','ok');updateFloatNav()}
-    function showPage(id){activePage=id;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===`page-${id}`));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=id==='dashboard'?dashboardTitle():labels[id][1];if(id==='dashboard')loadDashboard();if(id==='manage')loadLicenses();if(id==='logs')loadLogs();requestAnimationFrame(updateFloatNav)}
+    function showPage(id){activePage=id;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===`page-${id}`));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));document.getElementById('pageTitle').textContent=id==='dashboard'?dashboardTitle():labels[id][1];if(id==='dashboard')loadDashboard();if(id==='manage')loadLicenses();if(id==='logs')loadLogs();if(id==='analytics')loadAnalytics();requestAnimationFrame(updateFloatNav)}
     function setPrice(value){const amount=document.getElementById('amount');amount.readOnly=value!=='custom';amount.value=value==='custom'?'':value;if(value==='custom')amount.focus()}
     function selectedSubscriptionDays(){const selected=document.querySelector('input[name="duration"]:checked');if(!selected||selected.value==='custom')return Math.floor(Number(document.getElementById('subscriptionDays').value));return Number(selected.value)}
     function updateSubscriptionPreview(resetUses=false){const days=selectedSubscriptionDays(),deadline=document.getElementById('subscriptionDeadline'),uses=document.getElementById('maxExports');if(Number.isSafeInteger(days)&&days>=1&&days<=3650){if(resetUses)uses.value=String(days*20);deadline.textContent=new Date(Date.now()+days*864e5).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})}else{deadline.textContent='请输入 1–3650 天';if(resetUses)uses.value=''}}
@@ -134,7 +218,208 @@
     async function confirmDelete(){const ids=[...selectedIds],password=document.getElementById('deletePassword').value,button=document.getElementById('confirmDeleteButton');if(!ids.length)return closeDeleteDialog();if(!password)return showMsg('deleteMsg','请输入当前管理员的登录密码。','err');button.disabled=true;button.textContent='正在验证…';showMsg('deleteMsg','');try{const d=await api('delete-licenses',{ids,password});closeDeleteDialog();toast(`已删除 ${d.deleted} 枚激活码`);finishSelectionMode();await loadLicenses();loadDashboard()}catch(e){showMsg('deleteMsg',e.message==='password verification failed'?'密码验证失败，请输入当前登录账号的正确密码。':e.message,'err')}finally{document.getElementById('deletePassword').value='';button.disabled=false;button.textContent='确认永久删除'}}
     function revokeSelected(){const ids=[...selectedIds];if(!ids.length)return;document.getElementById('revokeDialogText').textContent=`将注销已选择的 ${ids.length} 枚激活码。激活码、订单及使用记录都会保留，但这些激活码将立即停止使用；已经注销的项目会自动跳过。请输入当前管理员自己的登录密码。`;document.getElementById('revokePassword').value='';showMsg('revokeMsg','');document.getElementById('revokeDialog').showModal();setTimeout(()=>document.getElementById('revokePassword').focus(),50)}
     function closeRevokeDialog(){const dialog=document.getElementById('revokeDialog');document.getElementById('revokePassword').value='';if(dialog.open)dialog.close()}
-    async function confirmRevoke(){const ids=[...selectedIds],password=document.getElementById('revokePassword').value,button=document.getElementById('confirmRevokeButton');if(!ids.length)return closeRevokeDialog();if(!password)return showMsg('revokeMsg','请输入当前管理员的登录密码。','err');button.disabled=true;button.textContent='正在验证…';showMsg('revokeMsg','');try{const d=await api('admin-revoke-license',{ids,password});closeRevokeDialog();toast(`已注销 ${Number(d.revoked||0)} 枚激活码${d.already_revoked?'，跳过 '+Number(d.already_revoked)+' 枚已注销项目':''}`);finishSelectionMode();await loadLicenses();loadDashboard()}catch(e){const messages={'password verification failed':'密码验证失败，请输入当前登录账号的正确密码。','one or more licenses not found':'部分激活码已发生变化，请刷新后重新选择。'};showMsg('revokeMsg',messages[e.message]||e.message,'err')}finally{document.getElementById('revokePassword').value='';button.disabled=false;button.textContent='确认注销'}} function updateFloatNav(){const nav=document.getElementById('pageFloatNav'),top=document.getElementById('scrollTopButton'),bottom=document.getElementById('scrollBottomButton'),visible=Boolean(accessToken)&&['manage','logs'].includes(activePage);if(!visible){nav.hidden=true;return}const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);top.hidden=scrollY<=32;bottom.hidden=max<64||scrollY>=max-32;nav.hidden=top.hidden&&bottom.hidden} function scrollPageEdge(edge){scrollTo({top:edge==='top'?0:document.documentElement.scrollHeight,behavior:'smooth'})}    const trendCanvas=document.getElementById('trendChart');trendCanvas.addEventListener('pointermove',updateChartHover);trendCanvas.addEventListener('pointerdown',updateChartHover);trendCanvas.addEventListener('pointerleave',clearChartHover);trendCanvas.addEventListener('pointercancel',clearChartHover);addEventListener('resize',()=>{if(document.getElementById('page-dashboard').classList.contains('active'))drawChart(stats.trend||[]);updateFloatNav()});addEventListener('scroll',updateFloatNav,{passive:true});const storedTheme=localStorage.getItem('adminTheme'),themeIsConfigured=localStorage.getItem('adminThemeDefaultVersion')==='2';localStorage.setItem('adminThemeDefaultVersion','2');applyTheme(themeIsConfigured&&storedTheme?storedTheme:'dark');dateText();updateDashboardTitle();
+    async function confirmRevoke(){const ids=[...selectedIds],password=document.getElementById('revokePassword').value,button=document.getElementById('confirmRevokeButton');if(!ids.length)return closeRevokeDialog();if(!password)return showMsg('revokeMsg','请输入当前管理员的登录密码。','err');button.disabled=true;button.textContent='正在验证…';showMsg('revokeMsg','');try{const d=await api('admin-revoke-license',{ids,password});closeRevokeDialog();toast(`已注销 ${Number(d.revoked||0)} 枚激活码${d.already_revoked?'，跳过 '+Number(d.already_revoked)+' 枚已注销项目':''}`);finishSelectionMode();await loadLicenses();loadDashboard()}catch(e){const messages={'password verification failed':'密码验证失败，请输入当前登录账号的正确密码。','one or more licenses not found':'部分激活码已发生变化，请刷新后重新选择。'};showMsg('revokeMsg',messages[e.message]||e.message,'err')}finally{document.getElementById('revokePassword').value='';button.disabled=false;button.textContent='确认注销'}} function updateFloatNav(){const nav=document.getElementById('pageFloatNav'),top=document.getElementById('scrollTopButton'),bottom=document.getElementById('scrollBottomButton'),visible=Boolean(accessToken)&&['manage','logs'].includes(activePage);if(!visible){nav.hidden=true;return}const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);top.hidden=scrollY<=32;bottom.hidden=max<64||scrollY>=max-32;nav.hidden=top.hidden&&bottom.hidden} function scrollPageEdge(edge){scrollTo({top:edge==='top'?0:document.documentElement.scrollHeight,behavior:'smooth'})}    const trendCanvas=document.getElementById('trendChart');trendCanvas.addEventListener('pointermove',updateChartHover);trendCanvas.addEventListener('pointerdown',updateChartHover);trendCanvas.addEventListener('pointerleave',clearChartHover);trendCanvas.addEventListener('pointercancel',clearChartHover);addEventListener('resize',()=>{if(document.getElementById('page-dashboard').classList.contains('active'))drawChart(stats.trend||[]);if(document.getElementById('page-analytics').classList.contains('active'))drawAnalyticsChart();updateFloatNav()});addEventListener('scroll',updateFloatNav,{passive:true});const storedTheme=localStorage.getItem('adminTheme'),themeIsConfigured=localStorage.getItem('adminThemeDefaultVersion')==='2';localStorage.setItem('adminThemeDefaultVersion','2');applyTheme(themeIsConfigured&&storedTheme?storedTheme:'dark');dateText();updateDashboardTitle();
+    /* ---------- 数据看板 ---------- */
+    var analyticsState={data:null,mode:'month',hover:-1,layout:null};
+    function byId(id){return document.getElementById(id)}
+    function analyticsPeriodLabel(value){
+      var text=String(value||'');
+      if(/^\d{4}-\d{2}$/.test(text))return Number(text.slice(5))+' 月';
+      return text;
+    }
+    function deltaPercent(current,previous){
+      var base=Number(previous||0),now=Number(current||0);
+      if(!(base>0))return null;
+      return (now-base)/base*100;
+    }
+    function paintDelta(id,value){
+      var el=byId(id);if(!el)return;
+      if(value===null||value===undefined||!isFinite(value)){el.className='delta';el.textContent='暂无对比';return}
+      el.className='delta '+(value>=0?'up':'down');
+      el.textContent=(value>=0?'↑ ':'↓ ')+Math.abs(value).toFixed(1)+'%';
+    }
+    function setText(id,value){var el=byId(id);if(el)el.textContent=value}
+    async function loadAnalytics(){
+      var hint=byId('analyticsHint');
+      try{
+        var result=await api('dashboard-stats');
+        analyticsState.data=result.stats||{};
+        analyticsState.hover=-1;
+        renderAnalytics();
+      }catch(error){
+        var message=error&&error.message?error.message:'请稍后重试';
+        if(hint){hint.hidden=false;hint.textContent='统计数据读取失败：'+message}
+        toast('看板数据暂不可用，请稍后重试。');
+      }
+    }
+    function renderAnalytics(){
+      var stats=analyticsState.data||{},month=stats.month||null,week=stats.week||null,trend=stats.trend||[],hint=byId('analyticsHint');
+      if(hint){
+        if(month){hint.hidden=true;hint.textContent=''}
+        else{hint.hidden=false;hint.textContent='当前统计函数仍是旧版，只能显示累计与近 7 日数据。在 Supabase SQL Editor 执行 admin/database/010_analytics.sql 后，本月、本周与平台数据会自动出现。'}
+      }
+      var pending=!month,topRow=byId('analyticsTop'),stripRow=byId('analyticsStrip'),platformCard=byId('analyticsPlatformCard'),analyticsGrid=byId('analyticsGrid'),chartTabs=byId('chartTabs'),chartSub=byId('chartSub');
+      if(topRow)topRow.hidden=pending;
+      if(stripRow)stripRow.hidden=pending;
+      if(platformCard)platformCard.hidden=pending;
+      if(analyticsGrid)analyticsGrid.classList.toggle('single',pending);
+      if(chartTabs)chartTabs.hidden=pending;
+      if(chartSub)chartSub.textContent=pending?'统计函数升级后显示月度走势':'柱高为收入 · 悬停查看单量';
+      var monthRevenue=Number(month?month.revenue:0),monthOrders=Number(month?month.orders:0),prevMonthRevenue=Number(month?month.prev_revenue:0);
+      setText('monthRevenue',month?money(monthRevenue):'—');
+      setText('monthOrders',month?monthOrders:'—');
+      setText('monthSub',month?(analyticsPeriodLabel(month.label)+' 1 日至今 · 与 '+analyticsPeriodLabel(month.prev_label)+' 同期对比'):'本月至今 · 与上月同期对比');
+      paintDelta('monthDelta',month?deltaPercent(monthRevenue,prevMonthRevenue):null);
+      var comparePeak=Math.max(monthRevenue,prevMonthRevenue,1);
+      var monthBar=byId('monthBar'),prevMonthBar=byId('prevMonthBar');
+      if(monthBar)monthBar.style.width=(monthRevenue/comparePeak*100).toFixed(1)+'%';
+      if(prevMonthBar)prevMonthBar.style.width=(prevMonthRevenue/comparePeak*100).toFixed(1)+'%';
+      setText('monthBarValue',month?money(monthRevenue):'—');
+      setText('prevMonthBarValue',month?money(prevMonthRevenue):'—');
+      var weekRevenue=Number(week?week.revenue:0),weekOrders=Number(week?week.orders:0),prevWeekRevenue=Number(week?week.prev_revenue:0);
+      setText('weekRevenue',week?money(weekRevenue):'—');
+      setText('weekOrders',week?weekOrders:'—');
+      setText('weekAvg',week?money(weekOrders>0?weekRevenue/weekOrders:0):'—');
+      setText('weekSub',week?(analyticsPeriodLabel(week.label)+' 起 · 与上周同期对比'):'周一起算 · 与上周同期对比');
+      paintDelta('weekDelta',week?deltaPercent(weekRevenue,prevWeekRevenue):null);
+      var spark=byId('weekSpark');
+      if(spark){
+        var recent=trend.slice(-7);
+        if(!recent.length){spark.innerHTML=''}
+        else{
+          var sparkPeak=Math.max.apply(null,recent.map(function(item){return Number(item.revenue||0)}).concat([1]));
+          spark.innerHTML=recent.map(function(item){
+            var height=Math.max(8,Math.round(Number(item.revenue||0)/sparkPeak*100));
+            return '<i style="height:'+height+'%" title="'+escapeHtml(item.date)+' · '+money(item.revenue)+' · '+Number(item.orders||0)+' 单"></i>';
+          }).join('');
+        }
+      }
+      setText('stripAvg',month?money(month.avg):'—');
+      setText('stripDailyRevenue',month?money(month.daily_revenue):'—');
+      setText('stripDailyOrders',month?Number(month.daily_orders||0).toFixed(1)+' 单':'—');
+      setText('stripTotal',Number(stats.total_orders||0)+' 单');
+      var list=byId('platformList');
+      if(list){
+        var platforms=(stats.platforms||[]).filter(function(item){return Number(item.orders||0)>0});
+        if(!platforms.length){list.innerHTML='<p class="platform-empty">暂无平台数据</p>'}
+        else{
+          var top=platforms.slice(0,5),rest=platforms.slice(5);
+          if(rest.length){
+            top.push({
+              platform:'其他',
+              orders:rest.reduce(function(sum,item){return sum+Number(item.orders||0)},0),
+              revenue:rest.reduce(function(sum,item){return sum+Number(item.revenue||0)},0)
+            });
+          }
+          var orderPeak=Math.max.apply(null,top.map(function(item){return Number(item.orders||0)}).concat([1]));
+          list.innerHTML=top.map(function(item){
+            var count=Number(item.orders||0),width=Math.max(5,count/orderPeak*100);
+            return '<div class="platform-item"><div class="platform-head"><span class="name">'+escapeHtml(item.platform)+'</span><span class="meta">'+count+' 单 · '+money(item.revenue)+'</span></div><div class="p-track"><i class="p-fill" style="width:'+width.toFixed(1)+'%"></i></div></div>';
+          }).join('');
+        }
+      }
+      drawAnalyticsChart();
+    }
+    function analyticsSeries(){
+      var stats=analyticsState.data||{};
+      if(analyticsState.mode==='month')return (stats.monthly&&stats.monthly.length)?stats.monthly:(stats.daily&&stats.daily.length)?stats.daily:(stats.trend||[]);
+      return (stats.daily&&stats.daily.length)?stats.daily:(stats.trend||[]);
+    }
+    function analyticsTopValue(max){
+      if(!(max>0))return 30;
+      return analyticsNiceStep(max/3)*3;
+    }
+    function analyticsNiceStep(value){
+      if(!(value>0))return 10;
+      var magnitude=Math.pow(10,Math.floor(Math.log10(value))),factors=[1,2,2.5,5,10];
+      for(var i=0;i<factors.length;i++){
+        var candidate=factors[i]*magnitude;
+        if(candidate>=value)return candidate;
+      }
+      return 10*magnitude;
+    }
+    function drawAnalyticsChart(){
+      var canvas=byId('analyticsChart');if(!canvas)return;
+      var data=analyticsSeries(),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+      var width=Math.max(240,Math.round(rect.width)),height=Math.max(140,Math.round(rect.height));
+      var ctx=canvas.getContext('2d');
+      canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+      var styles=getComputedStyle(document.documentElement);
+      function tone(name,fallback){var value=styles.getPropertyValue(name).trim();return value||fallback}
+      var grid=tone('--chart-grid','rgba(127,127,127,.16)'),muted=tone('--chart-muted','#86868b'),blue=tone('--blue','#4c9cff'),surface=tone('--surface-solid','#1c1f28'),textColor=tone('--text','#f5f7fb');
+      var pad={l:46,r:10,t:14,b:24},pw=Math.max(60,width-pad.l-pad.r),ph=Math.max(60,height-pad.t-pad.b);
+      analyticsState.layout={width:width,height:height,pad:pad,pw:pw,ph:ph};
+      ctx.font='11px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';ctx.textBaseline='middle';
+      if(!data.length){ctx.fillStyle=muted;ctx.textAlign='center';ctx.fillText('暂无数据',width/2,height/2);return}
+      var values=data.map(function(item){return Number(item.revenue||0)});
+      var top=analyticsTopValue(Math.max.apply(null,values.concat([0])));
+      for(var line=0;line<=3;line++){
+        var y=pad.t+ph*line/3;
+        ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(width-pad.r,y);ctx.stroke();
+        ctx.fillStyle=muted;ctx.textAlign='right';ctx.fillText('¥'+chartNumber(top*(1-line/3)),pad.l-8,y);
+      }
+      var slot=pw/data.length,barWidth=Math.min(26,Math.max(6,slot*0.5));
+      data.forEach(function(item,index){
+        var barHeight=Math.max(values[index]>0?4:2,ph*values[index]/top);
+        var x=pad.l+slot*(index+0.5),y2=pad.t+ph-barHeight;
+        ctx.globalAlpha=analyticsState.hover===index?1:.62;
+        ctx.fillStyle=blue;
+        ctx.beginPath();
+        if(ctx.roundRect)ctx.roundRect(x-barWidth/2,y2,barWidth,barHeight,[Math.min(6,barWidth/2),Math.min(6,barWidth/2),2,2]);
+        else ctx.rect(x-barWidth/2,y2,barWidth,barHeight);
+        ctx.fill();
+      });
+      ctx.globalAlpha=1;
+      ctx.fillStyle=muted;ctx.textAlign='center';
+      var labelStep=Math.max(1,Math.ceil(data.length/7)),labelIndexes=[];
+      for(var labelIndex=0;labelIndex<data.length;labelIndex+=labelStep)labelIndexes.push(labelIndex);
+      var finalIndex=data.length-1;
+      if(finalIndex-labelIndexes[labelIndexes.length-1]>=labelStep*0.6)labelIndexes.push(finalIndex);
+      labelIndexes.forEach(function(index){
+        var item=data[index];
+        var label=analyticsState.mode==='month'?analyticsPeriodLabel(item.date):String(item.date||'');
+        ctx.fillText(label,pad.l+slot*(index+0.5),height-10);
+      });
+      var hover=analyticsState.hover;
+      if(hover>=0&&hover<data.length){
+        var item=data[hover],guideX=pad.l+slot*(hover+0.5);
+        ctx.strokeStyle=grid;ctx.beginPath();ctx.moveTo(guideX,pad.t);ctx.lineTo(guideX,pad.t+ph);ctx.stroke();
+        var line1=analyticsState.mode==='month'?analyticsPeriodLabel(item.date):String(item.date||''),line2=money(item.revenue)+' · '+Number(item.orders||0)+' 单';
+        ctx.font='600 11px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';
+        var boxWidth=Math.max(ctx.measureText(line1).width,ctx.measureText(line2).width)+20,boxHeight=42;
+        var boxX=Math.min(Math.max(8,guideX-boxWidth/2),width-boxWidth-8),boxY=8;
+        ctx.fillStyle=surface;ctx.strokeStyle=grid;ctx.lineWidth=1;
+        ctx.beginPath();
+        if(ctx.roundRect)ctx.roundRect(boxX,boxY,boxWidth,boxHeight,10);else ctx.rect(boxX,boxY,boxWidth,boxHeight);
+        ctx.fill();ctx.stroke();
+        ctx.textAlign='left';ctx.fillStyle=textColor;ctx.fillText(line1,boxX+10,boxY+15);
+        ctx.fillStyle=muted;ctx.fillText(line2,boxX+10,boxY+29);
+      }
+    }
+    function updateAnalyticsHover(event){
+      var canvas=byId('analyticsChart'),layout=analyticsState.layout,data=analyticsSeries();
+      if(!canvas||!layout||!data.length)return;
+      var rect=canvas.getBoundingClientRect(),offset=Math.max(0,Math.min(layout.pw,event.clientX-rect.left-layout.pad.l));
+      var index=Math.min(data.length-1,Math.floor(offset/(layout.pw/data.length)));
+      if(index!==analyticsState.hover){analyticsState.hover=index;drawAnalyticsChart()}
+    }
+    function clearAnalyticsHover(){if(analyticsState.hover!==-1){analyticsState.hover=-1;drawAnalyticsChart()}}
+    function setAnalyticsMode(mode){
+      if(analyticsState.mode===mode)return;
+      analyticsState.mode=mode;analyticsState.hover=-1;
+      var monthTab=byId('tabMonth'),dayTab=byId('tabDay');
+      if(monthTab)monthTab.classList.toggle('active',mode==='month');
+      if(dayTab)dayTab.classList.toggle('active',mode==='day');
+      drawAnalyticsChart();
+    }
+    (function bindAnalyticsChart(){
+      var canvas=byId('analyticsChart');if(!canvas)return;
+      canvas.addEventListener('pointermove',updateAnalyticsHover);
+      canvas.addEventListener('pointerdown',updateAnalyticsHover);
+      canvas.addEventListener('pointerleave',clearAnalyticsHover);
+      canvas.addEventListener('pointercancel',clearAnalyticsHover);
+    })();
   </script>
 </body>
 </html>
