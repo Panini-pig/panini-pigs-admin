@@ -1,19 +1,22 @@
 openapi: 3.1.0
 info:
   title: Panini Pigs Agent Issue API
-  version: 1.0.0
+  version: 2.0.0
   description: |
-    按固定套餐生成一个激活码。只接受付款交易号和套餐名，金额与权益由服务端固定。
+    按确认后的收款截图信息生成一个激活码。
+    Muse 先读取截图里的金额和备注，向操作者确认后，再用截图文件的 SHA-256 作为 request_id 调用。
+    金额与权益由服务端按固定套餐确定。
 servers:
   - url: https://admin.panini-pigs.cn/api
 paths:
   /agent-issue-license:
     post:
       operationId: issueActivationCode
-      summary: 按付款交易号生成激活码
+      summary: 按确认后的截图备注和套餐生成激活码
       description: |
-        同一个 order_no + package 重试会返回同一个 code 和 expires_at。
-        每天最多发放 20 个新码（北京时间）。成功响应只有 code 和 expires_at。
+        请求体必须恰好包含 request_id、note、package 三个字段。
+        同一个 request_id + note + package 重试会返回同一个 code、expires_at、created_at。
+        每天最多发放 20 个新码（北京时间）。
       security:
         - agentBearer: []
       requestBody:
@@ -24,15 +27,21 @@ paths:
               type: object
               additionalProperties: false
               required:
-                - order_no
+                - request_id
+                - note
                 - package
               properties:
-                order_no:
+                request_id:
+                  type: string
+                  minLength: 16
+                  maxLength: 128
+                  pattern: '^[A-Za-z0-9._:-]+$'
+                  description: 防重键，不是交易号。建议使用收款截图文件内容的 SHA-256（64 位小写十六进制）。
+                note:
                   type: string
                   minLength: 1
                   maxLength: 128
-                  pattern: '^[A-Za-z0-9._:-]+$'
-                  description: 付款交易号；前后空白会被忽略。
+                  description: 收款截图里的备注原文，写入后台“订单备注”列。
                 package:
                   type: string
                   enum:
@@ -50,6 +59,7 @@ paths:
                 required:
                   - code
                   - expires_at
+                  - created_at
                 properties:
                   code:
                     type: string
@@ -57,6 +67,10 @@ paths:
                     type: string
                     format: date-time
                     description: 首次激活截止时间，生成后 12 小时。
+                  created_at:
+                    type: string
+                    format: date-time
+                    description: 激活码创建时间（UTC）；展示给客户时转成北京时间。
         "400":
           description: 请求参数不合法
           content:
@@ -76,7 +90,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
         "409":
-          description: 同一个交易号已经使用另一个套餐发过码
+          description: 同一个 request_id 使用不同的备注或套餐发过码
           content:
             application/json:
               schema:
@@ -108,4 +122,4 @@ components:
       properties:
         error:
           type: string
-          description: invalid_request | invalid_order_no | invalid_package | unauthorized | method_not_allowed | order_conflict | daily_limit_reached | server_error
+          description: invalid_request | invalid_request_id | invalid_note | invalid_package | unauthorized | method_not_allowed | request_conflict | daily_limit_reached | server_error
