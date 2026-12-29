@@ -118,6 +118,7 @@ HTTP 200，返回 `code`、`expires_at`、`created_at` 三个字段：
 - 接口地址以本文档开头为准；这是 `admin.panini-pigs.cn` 的公网 HTTPS 地址，由 `admin` 仓库根目录 `worker.js` 的 Cloudflare Worker 路由转发到 Supabase Edge Function。
 - `api_hosts` 必须填 `admin.panini-pigs.cn`（只填主机名，不带路径）。Muse 的安全卡片会先请求根路径 `GET /` 做连通性检查；这个域名根路径返回 200，能通过检查。不要填 Supabase 项目域名，那个域名的 `/` 是 404。
 - token 只对这一个接口有效，不是后台登录密码，也不能用来调用其他后台接口。
+- **请求要带正常的浏览器 User-Agent**（例如 `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36`）。Cloudflare 的 Browser Integrity Check 会拦截 `Python-urllib/3.12` 这类默认 UA 并返回 403（`error code: 1010`），请求到不了本接口，也到不了 Supabase。
 
 ## 留痕（对账）
 
