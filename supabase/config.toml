@@ -25,3 +25,8 @@ verify_jwt = true
 
 [functions.list-audit-logs]
 verify_jwt = true
+
+# Uses its own bearer token (AGENT_ISSUE_TOKEN_SHA256) instead of a Supabase
+# user JWT, so the platform JWT check is disabled for this one function.
+[functions.agent-issue-license]
+verify_jwt = false

@@ -1,0 +1,111 @@
+openapi: 3.1.0
+info:
+  title: Panini Pigs Agent Issue API
+  version: 1.0.0
+  description: |
+    按固定套餐生成一个激活码。只接受付款交易号和套餐名，金额与权益由服务端固定。
+servers:
+  - url: https://zarulafajzgvxjxebwyt.supabase.co/functions/v1
+paths:
+  /agent-issue-license:
+    post:
+      operationId: issueActivationCode
+      summary: 按付款交易号生成激活码
+      description: |
+        同一个 order_no + package 重试会返回同一个 code 和 expires_at。
+        每天最多发放 20 个新码（北京时间）。成功响应只有 code 和 expires_at。
+      security:
+        - agentBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - order_no
+                - package
+              properties:
+                order_no:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                  pattern: '^[A-Za-z0-9._:-]+$'
+                  description: 付款交易号；前后空白会被忽略。
+                package:
+                  type: string
+                  enum:
+                    - first_use
+                    - renewal
+                  description: first_use = 首次使用 ¥14.90；renewal = 后续使用 ¥9.90。
+      responses:
+        "200":
+          description: 激活码已发放（或幂等重放）
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - code
+                  - expires_at
+                properties:
+                  code:
+                    type: string
+                  expires_at:
+                    type: string
+                    format: date-time
+                    description: 首次激活截止时间，生成后 12 小时。
+        "400":
+          description: 请求参数不合法
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: 缺少或错误的 Bearer token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "405":
+          description: 只接受 POST
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: 同一个交易号已经使用另一个套餐发过码
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: 当日 20 个新码额度已用完
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: 服务端异常
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  securitySchemes:
+    agentBearer:
+      type: http
+      scheme: bearer
+      description: 发码接口专用令牌（不是后台登录凭据）。
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: invalid_request | invalid_order_no | invalid_package | unauthorized | method_not_allowed | order_conflict | daily_limit_reached | server_error

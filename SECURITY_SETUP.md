@@ -44,3 +44,12 @@ update public.license_keys set key_plaintext = null where key_plaintext is not n
 ```
 
 此步骤不可逆；执行前请确认旧授权码已通过其他方式妥善记录。
+
+## Agent 发码接口
+
+`agent-issue-license` 是独立令牌认证的 Edge Function，只按固定套餐生成激活码，不依赖后台登录。部署它之前：
+
+1. 执行迁移 `supabase/migrations/20261230000000_agent_license_issue_api.sql`；部署函数 `agent-issue-license`。`config.toml` 中它单独设置了 `verify_jwt = false`，不能改成 `true`。
+2. 在 Supabase Edge Function Secrets 中设置 `AGENT_ISSUE_TOKEN_SHA256`（64 位小写 SHA-256 十六进制，不是 token 明文）。没有设置时接口返回 500 `server_not_configured`。
+3. 完整接口文档见 [docs/agent-license-api.md](docs/agent-license-api.md)；给连接器的 OpenAPI 定义见 [docs/agent-license-api.openapi.yaml](docs/agent-license-api.openapi.yaml)。
+4. `public.agent_license_issue_logs` 含完整激活码及对账记录，仅允许 `service_role` 访问；不要给它创建 anon/authenticated 策略。接口发出的码有关联日志（`on delete restrict`），需要作废时用后台注销而不是删除。
