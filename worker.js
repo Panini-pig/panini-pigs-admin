@@ -1,8 +1,10 @@
-// Public, root-200 API host for the Muse connector.
-// Muse's security card runs a GET / connectivity check on the registered host
-// before it sends a credential to the real endpoint. This Pages Function adds a
-// same-host path for the already-secured Supabase issuance function without
-// exposing any Supabase project URL or making the admin login page the API.
+// Cloudflare Worker for the admin static site.
+//
+// Muse's security card performs a GET / connectivity check on the host before
+// it sends a credential to the target endpoint. The Supabase project domain
+// returns 404 on /, so the connector uses https://admin.panini-pigs.cn, whose
+// root is the existing admin page (200). This worker adds the same-host API path
+// and proxies it to the already-authenticated Supabase Edge Function.
 const UPSTREAM_URL =
   "https://zarulafajzgvxjxebwyt.supabase.co/functions/v1/agent-issue-license";
 
@@ -17,19 +19,11 @@ function jsonResponse(body, status) {
   });
 }
 
-export async function onRequest(context) {
-  const { request } = context;
+async function handleAgentIssue(request) {
   if (request.method !== "POST") {
     const response = jsonResponse({ error: "method_not_allowed" }, 405);
     response.headers.set("Allow", "POST");
     return response;
-  }
-
-  let body;
-  try {
-    body = await request.arrayBuffer();
-  } catch {
-    return jsonResponse({ error: "invalid_request" }, 400);
   }
 
   let upstream;
@@ -42,7 +36,7 @@ export async function onRequest(context) {
     upstream = await fetch(UPSTREAM_URL, {
       method: "POST",
       headers,
-      body,
+      body: await request.arrayBuffer(),
       redirect: "manual",
     });
   } catch {
@@ -67,3 +61,16 @@ export async function onRequest(context) {
   }
   return response;
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/agent-issue-license") {
+      return handleAgentIssue(request);
+    }
+    if (url.pathname.startsWith("/api/")) {
+      return jsonResponse({ error: "not_found" }, 404);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
