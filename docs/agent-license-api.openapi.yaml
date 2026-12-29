@@ -5,7 +5,7 @@ info:
   description: |
     按固定套餐生成一个激活码。只接受付款交易号和套餐名，金额与权益由服务端固定。
 servers:
-  - url: https://zarulafajzgvxjxebwyt.supabase.co/functions/v1
+  - url: https://admin.panini-pigs.cn/api
 paths:
   /agent-issue-license:
     post:
