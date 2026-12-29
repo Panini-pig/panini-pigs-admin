@@ -1,0 +1,11 @@
+# The admin Worker serves the UI and the agent API only. Do not publish source
+# code and operator docs as static assets.
+docs/
+supabase/
+database/
+README.md
+SECURITY_SETUP.md
+.env.example
+.gitignore
+wrangler.jsonc
+worker.js

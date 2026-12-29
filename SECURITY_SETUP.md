@@ -53,3 +53,7 @@ update public.license_keys set key_plaintext = null where key_plaintext is not n
 2. 在 Supabase Edge Function Secrets 中设置 `AGENT_ISSUE_TOKEN_SHA256`（64 位小写 SHA-256 十六进制，不是 token 明文）。没有设置时接口返回 500 `server_not_configured`。
 3. 完整接口文档见 [docs/agent-license-api.md](docs/agent-license-api.md)；给连接器的 OpenAPI 定义见 [docs/agent-license-api.openapi.yaml](docs/agent-license-api.openapi.yaml)。
 4. `public.agent_license_issue_logs` 含完整激活码及对账记录，仅允许 `service_role` 访问；不要给它创建 anon/authenticated 策略。接口发出的码有关联日志（`on delete restrict`），需要作废时用后台注销而不是删除。
+5. 对 Muse 连接器，对外地址是 `https://admin.panini-pigs.cn/api/agent-issue-license`，`api_hosts` 只填 `admin.panini-pigs.cn`。Muse 的安全卡片会先请求注册主机的根路径 `GET /` 做连通性检查；Supabase 项目域名的 `/` 是 404，会直接显示“连接失败，请检查你的 API 密钥并重试”，请求根本到不了 Edge Function。`admin` 域名根路径是管理页，返回 200，才能通过检查。
+6. `admin` 仓库根目录的 `wrangler.jsonc` + `worker.js` 是显式的 Workers 静态资源配置：`/api/*` 先走 Worker，`POST /api/agent-issue-license` 转发 Authorization 和 JSON 到 Supabase，其余路径仍由静态页面响应。不要删除 `wrangler.jsonc`：没有它时 Workers Builds 自动探测到根目录的 `functions/` 会拒绝构建。
+7. 如果以后给 `admin.panini-pigs.cn` 开启 Cloudflare Access，必须为 `/api/agent-issue-license` 加 Bypass（或允许 Muse 的调用），否则请求会被登录页拦截。当前管理页和根路径是公网可访问的。
+8. `.assetsignore` 用于避免把 Supabase 函数源码与 docs 作为静态资源公开；不要把 `_headers` 或 `assets/` 加进去。

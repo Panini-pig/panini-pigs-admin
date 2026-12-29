@@ -71,7 +71,7 @@ HTTP 200。只返回两个字段：
 
 - 建连接器时只保留一个动作：按 `order_no` + `package` 发码。
 - token 放在连接器的 Bearer 认证里（Muse 走安全凭据入口），不要放进提示词、聊天或普通文档。
-- 接口地址以本文档开头为准；这是 `admin.panini-pigs.cn` 的公网 HTTPS 地址，由 Cloudflare Pages Function 转发到 Supabase Edge Function。
+- 接口地址以本文档开头为准；这是 `admin.panini-pigs.cn` 的公网 HTTPS 地址，由 `admin` 仓库根目录 `worker.js` 的 Cloudflare Worker 路由转发到 Supabase Edge Function。
 - `api_hosts` 必须填 `admin.panini-pigs.cn`（只填主机名，不带路径）。Muse 的安全卡片会先请求根路径 `GET /` 做连通性检查；这个域名根路径返回 200，能通过检查。不要填 Supabase 项目域名，那个域名的 `/` 是 404。
 - token 只对这一个接口有效，不是后台登录密码，也不能用来调用其他后台接口。
 
